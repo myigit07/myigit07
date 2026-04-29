@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiyat Teklifi Arşivi — Göçerler Boya</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #ddd9d0;
+    --border2: #c8c3b8;
+    --text: #1a1916;
+    --text2: #5c5849;
+    --text3: #8c8678;
+    --accent: #2d5a3d;
+    --accent-light: #e8f2eb;
+    --accent2: #8b3a1a;
+    --accent2-light: #fdf0eb;
+    --warn: #7a5c1a;
+    --warn-light: #fdf6e8;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Instrument Sans', sans-serif;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--text);
+    color: #f5f3ee;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: #6fcf97;
+    border-radius: 50%;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .header-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #8c8678;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 4px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .tab {
+    padding: 8px 20px;
+    border-radius: var(--radius);
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab:hover { color: var(--text); background: rgba(0,0,0,0.04); }
+  .tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  /* STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .stat-value {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 3px;
+  }
+
+  /* SECTIONS */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface2);
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-body { padding: 1.5rem; }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+  .num { font-family: var(--mono); font-size: 13px; text-align: right; }
+  .best-cell { color: var(--accent); font-weight: 600; }
+  .worst-cell { color: var(--accent2); }
+
+  /* BADGES */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .badge-green { background: var(--accent-light); color: var(--accent); }
+  .badge-red { background: var(--accent2-light); color: var(--accent2); }
+  .badge-amber { background: var(--warn-light); color: var(--warn); }
+  .badge-gray { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+
+  /* FIRMA CARD */
+  .firma-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .firma-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    transition: border-color 0.15s;
+  }
+  .firma-card:hover { border-color: var(--border2); }
+  .firma-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .firma-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 10px;
+  }
+  .firma-total {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .firma-sub { font-size: 11px; color: var(--text3); }
+  .firma-badge { margin-top: 10px; }
+
+  /* KARŞILAŞTIRMA */
+  .compare-header {
+    display: grid;
+    grid-template-columns: 200px repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    overflow: hidden;
+  }
+  .compare-row {
+    display: grid;
+    grid-template-columns: 200px repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: 0;
+  }
+  .compare-row:last-child { border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; }
+  .ch { background: var(--surface2); padding: 10px 12px; font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .cc { background: var(--surface); padding: 10px 12px; font-family: var(--mono); font-size: 13px; text-align: right; }
+  .cc-label { background: var(--surface); padding: 10px 12px; font-size: 13px; color: var(--text); }
+  .cc.is-best { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+  .cc.is-worst { background: var(--accent2-light); color: var(--accent2); }
+
+  /* FORM */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 12px; font-weight: 500; color: var(--text2); }
+  input, select, textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text);
+    background: var(--surface);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  .btn {
+    padding: 9px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--text); color: #f5f3ee; border-color: var(--text); }
+  .btn-primary:hover { background: #2d2b27; }
+  .btn-secondary { background: var(--surface); color: var(--text); }
+  .btn-secondary:hover { background: var(--surface2); }
+  .btn-danger { background: var(--accent2-light); color: var(--accent2); border-color: #f0c4b0; }
+  .btn-danger:hover { background: #fde8e0; }
+
+  /* KALEM ROWS */
+  .kalem-row {
+    display: grid;
+    grid-template-columns: 2fr 80px 80px 100px 40px;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .kalem-row:last-child { border-bottom: none; }
+  .kalem-header { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; }
+  .remove-btn {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.15s;
+  }
+  .remove-btn:hover { background: var(--accent2-light); color: var(--accent2); border-color: #f0c4b0; }
+
+  /* NOTES */
+  .note-box {
+    background: var(--warn-light);
+    border: 1px solid #e8d5a0;
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--warn);
+    margin-bottom: 1rem;
+  }
+
+  /* MODAL */
+  .modal-bg {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(26,25,22,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .modal-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+  }
+  .modal-title { font-size: 15px; font-weight: 600; }
+  .modal-body { padding: 1.5rem; }
+  .modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: var(--surface2);
+  }
+  .close-btn {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text3);
+    transition: all 0.15s;
+  }
+  .close-btn:hover { background: var(--surface2); color: var(--text); }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 13px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+
+  /* EMPTY */
+  .empty {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text3);
+    font-size: 13px;
+  }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    GÖÇERLER BOYA — FİYAT TEKLİFİ ARŞİVİ
+  </div>
+  <div class="header-right">
+    <span class="header-date" id="header-date"></span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab active" onclick="showPage('ozet')">Özet</button>
+    <button class="tab" onclick="showPage('karsilastir')">Karşılaştır</button>
+    <button class="tab" onclick="showPage('arsiv')">Tüm Teklifler</button>
+    <button class="tab" onclick="showPage('teklif-gir')">+ Yeni Teklif</button>
+  </div>
+
+  <!-- ÖZET -->
+  <div id="page-ozet" class="page active">
+    <div class="stats-grid" id="stats-grid"></div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Son teklifler — firma bazlı</div>
+      </div>
+      <div class="section-body">
+        <div class="firma-grid" id="firma-grid"></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Birim fiyat özeti — en son teklif tarihi</div>
+      </div>
+      <div class="section-body">
+        <div class="tbl-wrap" id="birim-ozet"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KARŞILAŞTIR -->
+  <div id="page-karsilastir" class="page">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Ürün bazlı fiyat karşılaştırması</div>
+      </div>
+      <div class="section-body">
+        <div class="filter-bar">
+          <input type="text" class="search-input" id="compare-search" placeholder="Ürün ara..." oninput="renderCompare()">
+          <select onchange="renderCompare()" id="compare-tarih" style="padding:8px 12px; border:1px solid var(--border); border-radius:8px; font-size:13px; background:var(--surface); color:var(--text); outline:none;">
+            <option value="">Tüm tarihler</option>
+          </select>
+        </div>
+        <div id="compare-table"></div>
+      </div>
+    </div>
+
+    <div class="section" id="optimal-section">
+      <div class="section-header">
+        <div class="section-title">En uygun kombinasyon</div>
+      </div>
+      <div class="section-body" id="optimal-body"></div>
+    </div>
+  </div>
+
+  <!-- ARŞİV -->
+  <div id="page-arsiv" class="page">
+    <div class="filter-bar">
+      <input type="text" class="search-input" id="arsiv-search" placeholder="Firma veya ürün ara..." oninput="renderArsiv()">
+      <select id="arsiv-firma" onchange="renderArsiv()" style="padding:8px 12px; border:1px solid var(--border); border-radius:8px; font-size:13px; background:var(--surface); color:var(--text); outline:none;">
+        <option value="">Tüm firmalar</option>
+      </select>
+    </div>
+    <div id="arsiv-list"></div>
+  </div>
+
+  <!-- YENİ TEKLİF -->
+  <div id="page-teklif-gir" class="page">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Yeni teklif girişi</div>
+      </div>
+      <div class="section-body">
+        <div class="note-box">Teklif bilgilerini aşağıya girin. Kaydedilen teklifler anında arşive eklenir ve karşılaştırmalara dahil olur.</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Firma adı *</label>
+            <input type="text" id="f-firma" placeholder="Örn: Bozkent">
+          </div>
+          <div class="form-group">
+            <label>Teklif tarihi *</label>
+            <input type="date" id="f-tarih">
+          </div>
+          <div class="form-group">
+            <label>Proje</label>
+            <input type="text" id="f-proje" placeholder="Örn: Alanya Konut Projesi">
+          </div>
+          <div class="form-group">
+            <label>Belge no</label>
+            <input type="text" id="f-belge">
+          </div>
+          <div class="form-group">
+            <label>Yetkili</label>
+            <input type="text" id="f-yetkili">
+          </div>
+          <div class="form-group">
+            <label>Ödeme koşulu</label>
+            <input type="text" id="f-odeme" placeholder="Örn: Peşin / 30 gün vadeli">
+          </div>
+          <div class="form-group full">
+            <label>Notlar</label>
+            <textarea id="f-notlar" rows="2" placeholder="Nakliye, indirim, özel koşullar..."></textarea>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:600;">Kalemler</div>
+          <button class="btn btn-secondary" onclick="addKalem()">+ Kalem ekle</button>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <div class="kalem-row">
+            <div class="kalem-header">Ürün adı</div>
+            <div class="kalem-header" style="text-align:center;">Miktar</div>
+            <div class="kalem-header" style="text-align:center;">Birim</div>
+            <div class="kalem-header" style="text-align:right;">Birim Fiyat (₺)</div>
+            <div></div>
+          </div>
+          <div id="kalem-list"></div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:1.5rem;">
+          <button class="btn btn-secondary" onclick="clearForm()">Temizle</button>
+          <button class="btn btn-primary" onclick="saveTeklif()">Teklifi Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAY MODAL -->
+<div class="modal-bg" id="detay-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Teklif Detayı</div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="modal-delete-btn">Sil</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'gocerler_teklifler';
+
+const SEED_DATA = {"meta":{"versiyon":"1.0","son_guncelleme":"2026-04-27","aciklama":"Göçerler Boya Yapı Malzemeleri — Fiyat Teklifi Arşivi"},"teklifler":[{"id":"TKL-001","proje":"Belirtilmemiş","tarih":"2026-04-27","gecerlilik":"2026-04-27","firma":"Bozkent","belge_no":"67912","yetkili":"Adem Kar","iletisim":"ademkar@bozkent.com.tr / 05415220241","kdv_orani":20,"tevkifat":false,"odeme":"Belirtilmemiş","kalemler":[{"urun_kodu":"3012","urun_adi":"Bims 20'lik SW (CW)","miktar":13000,"birim":"AD","birim_fiyat":27.825,"kdv":20,"tutar":361725.0},{"urun_kodu":"3011","urun_adi":"Bims 20'lik normal","miktar":5811,"birim":"AD","birim_fiyat":22.275,"kdv":20,"tutar":129440.025},{"urun_kodu":"3010","urun_adi":"Bims 15'lik","miktar":1651,"birim":"AD","birim_fiyat":19.17,"kdv":20,"tutar":31649.67},{"urun_kodu":"3083","urun_adi":"Tuğla 10'luk","miktar":26000,"birim":"AD","birim_fiyat":11.87,"kdv":20,"tutar":308620.0},{"urun_kodu":"0060037","urun_adi":"Taşyünü 60x1200mm 5cm/50kg/m³","miktar":157,"birim":"M2","birim_fiyat":145.0,"kdv":20,"tutar":22765.0},{"urun_kodu":"3075","urun_adi":"Bims Lento 120x20x10","miktar":90,"birim":"AD","birim_fiyat":485.0,"kdv":20,"tutar":43650.0},{"urun_kodu":"3289","urun_adi":"Bims Lento 220x20x10","miktar":70,"birim":"AD","birim_fiyat":1285.0,"kdv":20,"tutar":89950.0}],"ara_toplam":987799.7,"toplam_kdv":197559.94,"net_toplam":1185359.64},{"id":"TKL-002","proje":"Belirtilmemiş","tarih":"2026-04-27","gecerlilik":"Belirtilmemiş","firma":"İhsan Yapı","belge_no":"007611","yetkili":"Belirtilmemiş","iletisim":"02425653251 / www.ihsanyapi.center","kdv_orani":20,"tevkifat":true,"odeme":"Peşin","kalemler":[{"urun_kodu":"","urun_adi":"Bims 20'lik SW (CW) izolasyonlu","miktar":12500,"birim":"AD","birim_fiyat":27.5,"kdv":20,"tutar":343750.0},{"urun_kodu":"","urun_adi":"Bims 20'lik normal 9 gözlü","miktar":5588,"birim":"AD","birim_fiyat":21.6667,"kdv":20,"tutar":121073.33},{"urun_kodu":"","urun_adi":"Bims 15'lik 6 gözlü","miktar":1588,"birim":"AD","birim_fiyat":18.9583,"kdv":20,"tutar":30105.83},{"urun_kodu":"","urun_adi":"Tuğla 10'luk","miktar":26000,"birim":"AD","birim_fiyat":11.6667,"kdv":20,"tutar":303333.33},{"urun_kodu":"","urun_adi":"Ravaber taşyünü levha 70kg/50x600x1200","miktar":161.28,"birim":"M2","birim_fiyat":204.1667,"kdv":20,"tutar":32928.0},{"urun_kodu":"","urun_adi":"Tuğla 13.5'luk","miktar":1,"birim":"AD","birim_fiyat":12.0833,"kdv":20,"tutar":12.08}],"ara_toplam":831202.58,"toplam_kdv":166240.52,"net_toplam":997443.1},{"id":"TKL-003","proje":"Belirtilmemiş","tarih":"2026-04-27","gecerlilik":"Belirtilmemiş","firma":"Kodal","belge_no":"Belirtilmemiş","yetkili":"Halil Sarı","iletisim":"+90 532 577 71 57 / https://kodal.com.tr","kdv_orani":20,"tevkifat":false,"odeme":"Belirtilmemiş","notlar":"TIR bazında ürünlere nakliye dahil, indirme hariç. TIR/depodan sevk olan ürünlere ayrıca nakliye yazılır.","kalemler":[{"urun_kodu":"","urun_adi":"Bims 20'lik SW çok sıra boşluklu","miktar":12480,"birim":"AD","birim_fiyat":29.95,"kdv":20,"tutar":373776.0},{"urun_kodu":"","urun_adi":"Bims 20'lik normal","miktar":5640,"birim":"AD","birim_fiyat":24.5,"kdv":20,"tutar":138180.0},{"urun_kodu":"","urun_adi":"Bims 15'lik iki sıra boşluklu","miktar":1590,"birim":"AD","birim_fiyat":20.65,"kdv":20,"tutar":32833.5},{"urun_kodu":"","urun_adi":"Tuğla 10'luk paletli","miktar":26160,"birim":"AD","birim_fiyat":11.35,"kdv":20,"tutar":296916.0},{"urun_kodu":"","urun_adi":"Terrawool taşyünü 5cm 50 yoğunluk 5.76m²","miktar":120.96,"birim":"M2","birim_fiyat":165.0,"kdv":20,"tutar":19958.4}],"ara_toplam":861663.9,"toplam_kdv":172332.78,"net_toplam":1033996.68},{"id":"TKL-004","proje":"Belirtilmemiş","tarih":"2026-04-27","gecerlilik":"Belirtilmemiş","firma":"Akıncıoğulları","belge_no":"Belirtilmemiş","yetkili":"Belirtilmemiş","iletisim":"0 242 515 12 61 / muhasebe1@akinciogullari.co","kdv_orani":20,"tevkifat":false,"odeme":"Belirtilmemiş","kalemler":[{"urun_kodu":"015.020","urun_adi":"Bims 20'lik SW","miktar":12500,"birim":"AD","birim_fiyat":29.25,"kdv":20,"tutar":365625.0},{"urun_kodu":"015.003","urun_adi":"Bims 20'lik normal (GCBR 19'luk)","miktar":5587,"birim":"AD","birim_fiyat":25.0,"kdv":20,"tutar":139675.0},{"urun_kodu":"015.002","urun_adi":"Bims 15'lik","miktar":1587.5,"birim":"AD","birim_fiyat":21.0,"kdv":20,"tutar":33337.5},{"urun_kodu":"008.022","urun_adi":"Tuğla 10'luk","miktar":26000,"birim":"AD","birim_fiyat":9.9,"kdv":20,"tutar":257400.0},{"urun_kodu":"013.437","urun_adi":"Terrawool taşyünü 5x60x120cm 50yoğ.","miktar":157,"birim":"M2","birim_fiyat":175.0,"kdv":20,"tutar":27475.0},{"urun_kodu":"010.127","urun_adi":"Bims Lento 10x120 donatılı","miktar":90,"birim":"AD","birim_fiyat":160.0,"kdv":20,"tutar":14400.0},{"urun_kodu":"010.132","urun_adi":"Bims Lento 19x220 donatılı","miktar":70,"birim":"AD","birim_fiyat":540.0,"kdv":20,"tutar":37800.0}],"ara_toplam":875712.5,"toplam_kdv":175142.5,"net_toplam":1050855.0},{"id":"TKL-005","proje":"Belirtilmemiş","tarih":"2026-04-27","gecerlilik":"2026-04-27","firma":"BMN","belge_no":"Belirtilmemiş","yetkili":"Belirtilmemiş","iletisim":"Alanya Merkez","kdv_orani":20,"tevkifat":false,"odeme":"Belirtilmemiş","notlar":"Fiyatlar KDV hariç, indirme hariç, yerine teslimdir. Fiyatlar aylık bazda güncellenmektedir.","kalemler":[{"urun_kodu":"00000210","urun_adi":"Bims 20'lik CW Royal (Nevşehir)","miktar":1,"birim":"AD","birim_fiyat":28.0,"kdv":20,"tutar":28.0},{"urun_kodu":"00000126","urun_adi":"Bims 20'lik normal Royal Nevşehir","miktar":1,"birim":"AD","birim_fiyat":23.0,"kdv":20,"tutar":23.0},{"urun_kodu":"00000152","urun_adi":"Bims 15'lik blok Royal Nevşehir","miktar":1,"birim":"AD","birim_fiyat":19.75,"kdv":20,"tutar":19.75},{"urun_kodu":"00000067","urun_adi":"Tuğla 10'luk Kral","miktar":1,"birim":"AD","birim_fiyat":10.0,"kdv":20,"tutar":10.0},{"urun_kodu":"00000201","urun_adi":"Taşyünü ara bölme levhası 50kg/m³ 50x600x1200mm","miktar":1,"birim":"M2","birim_fiyat":160.0,"kdv":20,"tutar":160.0}],"ara_toplam":240.75,"toplam_kdv":48.15,"net_toplam":288.9,"birim_fiyat_listesi":true}]};
+
+// ── ÜRÜN KATEGORİ EŞLEŞTİRMESİ ──────────────────────────────────────────────
+const URUN_GRUPLARI = [
+  { anahtar: 'bims-20-sw', isim: "Bims 20'lik SW (CW)", eslesme: ['20\'lik sw', '20\'lik cw', '19 luk cw', '19\'luk cw', '19 sw', 'bims sw', 'bims cw', '20\'lik sw', 'izolasyon'] },
+  { anahtar: 'bims-20-normal', isim: "Bims 20'lik normal", eslesme: ['20\'lik normal', '20\'lik -', '19 luk 9', '19\'luk gözlü', '19 luk gcbr', 'gcbr 19', 'bims 19 luk\n', '20\'lik normal'] },
+  { anahtar: 'bims-15', isim: "Bims 15'lik", eslesme: ['15\'lik', '15 lik', '15\'lik', '15 li'] },
+  { anahtar: 'tugla-10', isim: "Tuğla 10'luk", eslesme: ['10 luk tuğla', '10\'luk tuğla', 'tuğla 10', 'tuğla 10\'luk', 'kral tuğla', '10 luk kral'] },
+  { anahtar: 'tasyunu', isim: 'Taşyünü', eslesme: ['taşyünü', 'terrawool', 'ravaber', 'taş yünü'] },
+  { anahtar: 'lento-120', isim: 'Bims Lento 120', eslesme: ['lento 10*120', 'lento 10x120', 'lento 120x20', 'lento 12'] },
+  { anahtar: 'lento-220', isim: 'Bims Lento 220', eslesme: ['lento 19*220', 'lento 19x220', 'lento 220x20', 'lento 22'] },
+];
+
+function urunGrubu(urunAdi) {
+  const lower = urunAdi.toLowerCase();
+  for (const g of URUN_GRUPLARI) {
+    if (g.eslesme.some(e => lower.includes(e))) return g.anahtar;
+  }
+  return null;
+}
+
+// ── STORAGE ──────────────────────────────────────────────────────────────────
+function loadData() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) return JSON.parse(s);
+  } catch(e) {}
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_DATA));
+  return SEED_DATA;
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function getData() { return loadData(); }
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function fmt(n) {
+  return Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtShort(n) {
+  return Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+function uid() {
+  return 'TKL-' + Date.now();
+}
+
+// ── PAGE SWITCHING ────────────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'ozet') renderOzet();
+  if (name === 'karsilastir') renderCompare();
+  if (name === 'arsiv') renderArsiv();
+}
+
+// ── ÖZET ─────────────────────────────────────────────────────────────────────
+function renderOzet() {
+  const data = getData();
+  const tkls = data.teklifler;
+  const firmalar = [...new Set(tkls.map(t => t.firma))];
+  const tarihler = [...new Set(tkls.map(t => t.tarih))].sort().reverse();
+
+  // Stats
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">Toplam teklif</div>
+      <div class="stat-value">${tkls.length}</div>
+      <div class="stat-sub">${firmalar.length} farklı firma</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Son teklif tarihi</div>
+      <div class="stat-value">${tarihler[0] || '—'}</div>
+      <div class="stat-sub">${tkls.filter(t => t.tarih === tarihler[0]).length} firma</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Toplam ürün çeşidi</div>
+      <div class="stat-value">${URUN_GRUPLARI.length}</div>
+      <div class="stat-sub">kategorize edilmiş</div>
+    </div>
+  `;
+
+  // Firma cards — son tarihteki teklifler
+  const sonTarih = tarihler[0];
+  const sonTkls = tkls.filter(t => t.tarih === sonTarih && !t.birim_fiyat_listesi);
+  sonTkls.sort((a, b) => a.net_toplam - b.net_toplam);
+  const minTotal = sonTkls[0]?.net_toplam;
+  const maxTotal = sonTkls[sonTkls.length - 1]?.net_toplam;
+
+  document.getElementById('firma-grid').innerHTML = sonTkls.map((t, i) => {
+    let badge = '';
+    if (t.net_toplam === minTotal) badge = '<div class="firma-badge"><span class="badge badge-green">En ucuz</span></div>';
+    else if (t.net_toplam === maxTotal) badge = '<div class="firma-badge"><span class="badge badge-red">En pahalı</span></div>';
+    return `<div class="firma-card" onclick="openModal('${t.id}')">
+      <div class="firma-name">${t.firma}</div>
+      <div class="firma-date">${t.tarih}</div>
+      <div class="firma-total">${fmt(t.net_toplam)} ₺</div>
+      <div class="firma-sub">KDV dahil · ${fmt(t.ara_toplam)} ₺ hariç</div>
+      ${badge}
+    </div>`;
+  }).join('') + tkls.filter(t => t.tarih === sonTarih && t.birim_fiyat_listesi).map(t => `
+    <div class="firma-card" onclick="openModal('${t.id}')">
+      <div class="firma-name">${t.firma}</div>
+      <div class="firma-date">${t.tarih}</div>
+      <div class="firma-total" style="font-size:14px; color:var(--text2)">Birim fiyat listesi</div>
+      <div class="firma-sub">Toplam karşılaştırılamaz</div>
+    </div>`).join('');
+
+  // Birim fiyat özet tablosu
+  renderBirimOzet();
+}
+
+function renderBirimOzet() {
+  const data = getData();
+  const tkls = data.teklifler;
+  const firmalar = [...new Set(tkls.map(t => t.firma))];
+
+  // En son tarihteki her firma için birim fiyatları topla
+  const gruphFiyatlar = {};
+  URUN_GRUPLARI.forEach(g => { gruphFiyatlar[g.anahtar] = {}; });
+
+  tkls.forEach(t => {
+    t.kalemler.forEach(k => {
+      const grup = urunGrubu(k.urun_adi);
+      if (grup) {
+        if (!gruphFiyatlar[grup][t.firma] || t.tarih > gruphFiyatlar[grup][t.firma].tarih) {
+          gruphFiyatlar[grup][t.firma] = { fiyat: k.birim_fiyat, tarih: t.tarih };
+        }
+      }
+    });
+  });
+
+  let html = `<table><thead><tr><th>Ürün</th>${firmalar.map(f => `<th style="text-align:right">${f}</th>`).join('')}<th style="text-align:right">En ucuz</th></tr></thead><tbody>`;
+
+  URUN_GRUPLARI.forEach(g => {
+    const fiyatlar = gruphFiyatlar[g.anahtar];
+    const vals = Object.values(fiyatlar).map(v => v.fiyat);
+    if (vals.length === 0) return;
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    const minFirma = Object.keys(fiyatlar).find(f => fiyatlar[f].fiyat === min);
+
+    html += `<tr><td>${g.isim}</td>`;
+    firmalar.forEach(f => {
+      if (fiyatlar[f]) {
+        const v = fiyatlar[f].fiyat;
+        const cls = v === min ? 'best-cell' : v === max ? 'worst-cell' : '';
+        html += `<td class="num ${cls}">${fmt(v)} ₺</td>`;
+      } else {
+        html += `<td class="num" style="color:var(--text3)">—</td>`;
+      }
+    });
+    html += `<td class="num"><span class="badge badge-green">${minFirma} · ${fmt(min)} ₺</span></td></tr>`;
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('birim-ozet').innerHTML = html;
+}
+
+// ── KARŞILAŞTIR ───────────────────────────────────────────────────────────────
+function renderCompare() {
+  const data = getData();
+  const tkls = data.teklifler;
+  const q = (document.getElementById('compare-search')?.value || '').toLowerCase();
+  const tarihFilter = document.getElementById('compare-tarih')?.value || '';
+
+  // Populate tarih dropdown
+  const tarihler = [...new Set(tkls.map(t => t.tarih))].sort().reverse();
+  const tarihSel = document.getElementById('compare-tarih');
+  if (tarihSel && tarihSel.options.length <= 1) {
+    tarihler.forEach(t => {
+      const o = document.createElement('option');
+      o.value = t; o.textContent = t;
+      tarihSel.appendChild(o);
+    });
+  }
+
+  const filtTkls = tarihFilter ? tkls.filter(t => t.tarih === tarihFilter) : tkls;
+  const firmalar = [...new Set(filtTkls.map(t => t.firma))];
+
+  // Build comparison matrix
+  const gruphFiyatlar = {};
+  URUN_GRUPLARI.forEach(g => { gruphFiyatlar[g.anahtar] = {}; });
+
+  filtTkls.forEach(t => {
+    t.kalemler.forEach(k => {
+      const grup = urunGrubu(k.urun_adi);
+      if (grup) {
+        if (!gruphFiyatlar[grup][t.firma] || t.tarih > (gruphFiyatlar[grup][t.firma]?.tarih || '')) {
+          gruphFiyatlar[grup][t.firma] = { fiyat: k.birim_fiyat, tarih: t.tarih };
+        }
+      }
+    });
+  });
+
+  const visibleGrups = URUN_GRUPLARI.filter(g => {
+    if (q && !g.isim.toLowerCase().includes(q)) return false;
+    return Object.keys(gruphFiyatlar[g.anahtar]).length > 0;
+  });
+
+  let html = `<div class="tbl-wrap"><table><thead><tr><th>Ürün</th>${firmalar.map(f => `<th style="text-align:right">${f}</th>`).join('')}<th style="text-align:right">Fark (min-max)</th></tr></thead><tbody>`;
+
+  visibleGrups.forEach(g => {
+    const fiyatlar = gruphFiyatlar[g.anahtar];
+    const vals = Object.values(fiyatlar).map(v => v.fiyat);
+    if (vals.length === 0) return;
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    const fark = max - min;
+    const farkPct = min > 0 ? ((fark / min) * 100).toFixed(1) : 0;
+
+    html += `<tr><td style="font-weight:500">${g.isim}</td>`;
+    firmalar.forEach(f => {
+      if (fiyatlar[f]) {
+        const v = fiyatlar[f].fiyat;
+        const cls = v === min ? 'best-cell' : v === max ? 'worst-cell' : '';
+        html += `<td class="num ${cls}">${fmt(v)} ₺</td>`;
+      } else {
+        html += `<td class="num" style="color:var(--text3)">—</td>`;
+      }
+    });
+    html += `<td class="num" style="color:var(--warn)">%${farkPct}</td></tr>`;
+  });
+
+  html += '</tbody></table></div>';
+  document.getElementById('compare-table').innerHTML = visibleGrups.length ? html : '<div class="empty">Eşleşen ürün bulunamadı.</div>';
+
+  // Optimal kombinasyon
+  renderOptimal(gruphFiyatlar);
+}
+
+function renderOptimal(gruphFiyatlar) {
+  let rows = '';
+  let toplam = 0;
+
+  URUN_GRUPLARI.forEach(g => {
+    const fiyatlar = gruphFiyatlar[g.anahtar];
+    const vals = Object.entries(fiyatlar);
+    if (vals.length === 0) return;
+    const best = vals.reduce((a, b) => a[1].fiyat <= b[1].fiyat ? a : b);
+    rows += `<tr>
+      <td>${g.isim}</td>
+      <td><span class="badge badge-green">${best[0]}</span></td>
+      <td class="num best-cell">${fmt(best[1].fiyat)} ₺</td>
+      <td class="num" style="color:var(--text3); font-size:12px">${best[1].tarih}</td>
+    </tr>`;
+  });
+
+  document.getElementById('optimal-body').innerHTML = `
+    <div class="note-box">Bu tablo her ürün için arşivdeki en düşük birim fiyatı gösterir. Miktar bazlı hesaplama için Claude'a sorun.</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Ürün</th><th>Firma</th><th style="text-align:right">Birim fiyat</th><th style="text-align:right">Tarih</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
+// ── ARŞİV ────────────────────────────────────────────────────────────────────
+function renderArsiv() {
+  const data = getData();
+  let tkls = [...data.teklifler];
+  const q = (document.getElementById('arsiv-search')?.value || '').toLowerCase();
+  const firma = document.getElementById('arsiv-firma')?.value || '';
+
+  // Populate firma dropdown
+  const firmaSel = document.getElementById('arsiv-firma');
+  if (firmaSel && firmaSel.options.length <= 1) {
+    [...new Set(data.teklifler.map(t => t.firma))].forEach(f => {
+      const o = document.createElement('option');
+      o.value = f; o.textContent = f;
+      firmaSel.appendChild(o);
+    });
+  }
+
+  if (firma) tkls = tkls.filter(t => t.firma === firma);
+  if (q) tkls = tkls.filter(t =>
+    t.firma.toLowerCase().includes(q) ||
+    t.kalemler.some(k => k.urun_adi.toLowerCase().includes(q)) ||
+    (t.proje || '').toLowerCase().includes(q)
+  );
+
+  tkls.sort((a, b) => b.tarih.localeCompare(a.tarih));
+
+  if (!tkls.length) {
+    document.getElementById('arsiv-list').innerHTML = '<div class="empty">Teklif bulunamadı.</div>';
+    return;
+  }
+
+  document.getElementById('arsiv-list').innerHTML = tkls.map(t => `
+    <div class="section" style="cursor:pointer" onclick="openModal('${t.id}')">
+      <div class="section-header">
+        <div class="section-title">
+          ${t.firma}
+          <span class="badge badge-gray">${t.tarih}</span>
+          ${t.birim_fiyat_listesi ? '<span class="badge badge-amber">Birim fiyat listesi</span>' : ''}
+          ${t.proje && t.proje !== 'Belirtilmemiş' ? `<span class="badge badge-gray">${t.proje}</span>` : ''}
+        </div>
+        <div style="font-family:var(--mono); font-size:14px; font-weight:500">${t.birim_fiyat_listesi ? '—' : fmt(t.net_toplam) + ' ₺'}</div>
+      </div>
+      <div class="section-body" style="padding:1rem 1.5rem">
+        <div style="display:flex; gap:1.5rem; flex-wrap:wrap">
+          ${t.kalemler.slice(0,4).map(k => `
+            <div>
+              <div style="font-size:11px; color:var(--text3)">${k.urun_adi}</div>
+              <div style="font-family:var(--mono); font-size:13px; font-weight:500">${fmt(k.birim_fiyat)} ₺/${k.birim}</div>
+            </div>`).join('')}
+          ${t.kalemler.length > 4 ? `<div style="font-size:12px; color:var(--text3); align-self:flex-end">+${t.kalemler.length - 4} kalem daha</div>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ── MODAL ────────────────────────────────────────────────────────────────────
+function openModal(id) {
+  const data = getData();
+  const t = data.teklifler.find(x => x.id === id);
+  if (!t) return;
+
+  document.getElementById('modal-title').textContent = `${t.firma} — ${t.tarih}`;
+
+  const kalemRows = t.kalemler.map(k => `
+    <tr>
+      <td>${k.urun_adi}${k.urun_kodu ? ` <span style="font-size:11px;color:var(--text3)">(${k.urun_kodu})</span>` : ''}</td>
+      <td class="num">${fmt(k.miktar)} ${k.birim}</td>
+      <td class="num">${fmt(k.birim_fiyat)} ₺</td>
+      <td class="num">%${k.kdv}</td>
+      <td class="num">${fmt(k.tutar)} ₺</td>
+    </tr>`).join('');
+
+  document.getElementById('modal-body').innerHTML = `
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem">
+      <div><div class="stat-label" style="font-size:11px;color:var(--text3);margin-bottom:2px">Firma</div><div style="font-weight:600">${t.firma}</div></div>
+      <div><div class="stat-label" style="font-size:11px;color:var(--text3);margin-bottom:2px">Tarih</div><div>${t.tarih}</div></div>
+      <div><div class="stat-label" style="font-size:11px;color:var(--text3);margin-bottom:2px">Belge No</div><div style="font-family:var(--mono)">${t.belge_no || '—'}</div></div>
+      <div><div class="stat-label" style="font-size:11px;color:var(--text3);margin-bottom:2px">Yetkili</div><div>${t.yetkili || '—'}</div></div>
+      <div><div class="stat-label" style="font-size:11px;color:var(--text3);margin-bottom:2px">Ödeme</div><div>${t.odeme || '—'}</div></div>
+      <div><div class="stat-label" style="font-size:11px;color:var(--text3);margin-bottom:2px">İletişim</div><div style="font-size:12px">${t.iletisim || '—'}</div></div>
+    </div>
+    ${t.notlar ? `<div class="note-box" style="margin-bottom:1rem">${t.notlar}</div>` : ''}
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Ürün</th><th style="text-align:right">Miktar</th><th style="text-align:right">Birim fiyat</th><th style="text-align:right">KDV</th><th style="text-align:right">Tutar</th></tr></thead>
+        <tbody>${kalemRows}</tbody>
+      </table>
+    </div>
+    ${!t.birim_fiyat_listesi ? `
+    <div style="display:flex; justify-content:flex-end; gap:2rem; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border)">
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--text3)">KDV hariç</div>
+        <div style="font-family:var(--mono); font-weight:500">${fmt(t.ara_toplam)} ₺</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--text3)">KDV dahil</div>
+        <div style="font-family:var(--mono); font-size:18px; font-weight:600">${fmt(t.net_toplam)} ₺</div>
+      </div>
+    </div>` : ''}
+  `;
+
+  document.getElementById('modal-delete-btn').onclick = () => deleteTeklif(id);
+  document.getElementById('detay-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('detay-modal').classList.remove('open');
+}
+
+function deleteTeklif(id) {
+  if (!confirm('Bu teklifi silmek istediğinize emin misiniz?')) return;
+  const data = getData();
+  data.teklifler = data.teklifler.filter(t => t.id !== id);
+  saveData(data);
+  closeModal();
+  renderOzet();
+  renderArsiv();
+}
+
+// ── YENİ TEKLİF FORMU ────────────────────────────────────────────────────────
+let kalemSayac = 0;
+
+function addKalem(adi = '', miktar = '', birim = 'AD', fiyat = '') {
+  kalemSayac++;
+  const id = 'kalem-' + kalemSayac;
+  const div = document.createElement('div');
+  div.className = 'kalem-row';
+  div.id = id;
+  div.innerHTML = `
+    <input type="text" value="${adi}" placeholder="Ürün adı" style="width:100%">
+    <input type="number" value="${miktar}" placeholder="0" style="text-align:center">
+    <select style="width:100%">
+      <option ${birim==='AD'?'selected':''}>AD</option>
+      <option ${birim==='M2'?'selected':''}>M2</option>
+      <option ${birim==='M3'?'selected':''}>M3</option>
+      <option ${birim==='KG'?'selected':''}>KG</option>
+      <option ${birim==='MT'?'selected':''}>MT</option>
+    </select>
+    <input type="number" value="${fiyat}" placeholder="0.00" step="0.01" style="text-align:right">
+    <button class="remove-btn" onclick="document.getElementById('${id}').remove()">×</button>
+  `;
+  document.getElementById('kalem-list').appendChild(div);
+}
+
+function clearForm() {
+  ['f-firma','f-tarih','f-proje','f-belge','f-yetkili','f-odeme','f-notlar'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('kalem-list').innerHTML = '';
+  kalemSayac = 0;
+}
+
+function saveTeklif() {
+  const firma = document.getElementById('f-firma').value.trim();
+  const tarih = document.getElementById('f-tarih').value;
+  if (!firma || !tarih) { alert('Firma adı ve tarih zorunludur.'); return; }
+
+  const kalemRows = document.querySelectorAll('#kalem-list .kalem-row');
+  const kalemler = [];
+  let ara = 0;
+
+  kalemRows.forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const sel = row.querySelector('select');
+    const adi = inputs[0].value.trim();
+    const miktar = parseFloat(inputs[1].value) || 0;
+    const birim = sel.value;
+    const fiyat = parseFloat(inputs[2].value) || 0;
+    if (!adi) return;
+    const tutar = miktar * fiyat;
+    ara += tutar;
+    kalemler.push({ urun_kodu: '', urun_adi: adi, miktar, birim, birim_fiyat: fiyat, kdv: 20, tutar });
+  });
+
+  if (!kalemler.length) { alert('En az bir kalem giriniz.'); return; }
+
+  const kdv = ara * 0.20;
+  const net = ara + kdv;
+
+  const teklif = {
+    id: uid(),
+    proje: document.getElementById('f-proje').value.trim() || 'Belirtilmemiş',
+    tarih,
+    gecerlilik: 'Belirtilmemiş',
+    firma,
+    belge_no: document.getElementById('f-belge').value.trim() || 'Belirtilmemiş',
+    yetkili: document.getElementById('f-yetkili').value.trim() || 'Belirtilmemiş',
+    iletisim: '',
+    kdv_orani: 20,
+    tevkifat: false,
+    odeme: document.getElementById('f-odeme').value.trim() || 'Belirtilmemiş',
+    notlar: document.getElementById('f-notlar').value.trim(),
+    kalemler,
+    ara_toplam: ara,
+    toplam_kdv: kdv,
+    net_toplam: net
+  };
+
+  const data = getData();
+  data.teklifler.push(teklif);
+  data.meta.son_guncelleme = tarih;
+  saveData(data);
+
+  clearForm();
+  alert(`"${firma}" teklifı kaydedildi.`);
+  document.querySelector('.tab').click();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+document.getElementById('header-date').textContent = new Date().toLocaleDateString('tr-TR', { day:'2-digit', month:'long', year:'numeric' });
+document.getElementById('f-tarih').value = new Date().toISOString().slice(0,10);
+addKalem();
+renderOzet();
+
+document.getElementById('detay-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>

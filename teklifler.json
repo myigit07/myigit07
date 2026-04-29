@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "versiyon": "1.0",
+    "son_guncelleme": "2026-04-27",
+    "aciklama": "Göçerler Boya Yapı Malzemeleri — Fiyat Teklifi Arşivi"
+  },
+  "teklifler": [
+    {
+      "id": "TKL-001",
+      "proje": "Belirtilmemiş",
+      "tarih": "2026-04-27",
+      "gecerlilik": "2026-04-27",
+      "firma": "Bozkent",
+      "belge_no": "67912",
+      "yetkili": "Adem Kar",
+      "iletisim": "ademkar@bozkent.com.tr / 05415220241",
+      "kdv_orani": 20,
+      "tevkifat": false,
+      "odeme": "Belirtilmemiş",
+      "kalemler": [
+        { "urun_kodu": "3012", "urun_adi": "Bims 20'lik SW (CW)", "miktar": 13000, "birim": "AD", "birim_fiyat": 27.825, "kdv": 20, "tutar": 361725.00 },
+        { "urun_kodu": "3011", "urun_adi": "Bims 20'lik normal", "miktar": 5811, "birim": "AD", "birim_fiyat": 22.275, "kdv": 20, "tutar": 129440.025 },
+        { "urun_kodu": "3010", "urun_adi": "Bims 15'lik", "miktar": 1651, "birim": "AD", "birim_fiyat": 19.17, "kdv": 20, "tutar": 31649.67 },
+        { "urun_kodu": "3083", "urun_adi": "Tuğla 10'luk", "miktar": 26000, "birim": "AD", "birim_fiyat": 11.87, "kdv": 20, "tutar": 308620.00 },
+        { "urun_kodu": "0060037", "urun_adi": "Taşyünü 60x1200mm 5cm/50kg/m³", "miktar": 157, "birim": "M2", "birim_fiyat": 145.00, "kdv": 20, "tutar": 22765.00 },
+        { "urun_kodu": "3075", "urun_adi": "Bims Lento 120x20x10", "miktar": 90, "birim": "AD", "birim_fiyat": 485.00, "kdv": 20, "tutar": 43650.00 },
+        { "urun_kodu": "3289", "urun_adi": "Bims Lento 220x20x10", "miktar": 70, "birim": "AD", "birim_fiyat": 1285.00, "kdv": 20, "tutar": 89950.00 }
+      ],
+      "ara_toplam": 987799.70,
+      "toplam_kdv": 197559.94,
+      "net_toplam": 1185359.64
+    },
+    {
+      "id": "TKL-002",
+      "proje": "Belirtilmemiş",
+      "tarih": "2026-04-27",
+      "gecerlilik": "Belirtilmemiş",
+      "firma": "İhsan Yapı",
+      "belge_no": "007611",
+      "yetkili": "Belirtilmemiş",
+      "iletisim": "02425653251 / www.ihsanyapi.center",
+      "kdv_orani": 20,
+      "tevkifat": true,
+      "odeme": "Peşin",
+      "kalemler": [
+        { "urun_kodu": "", "urun_adi": "Bims 20'lik SW (CW) izolasyonlu", "miktar": 12500, "birim": "AD", "birim_fiyat": 27.50, "kdv": 20, "tutar": 343750.00 },
+        { "urun_kodu": "", "urun_adi": "Bims 20'lik normal 9 gözlü", "miktar": 5588, "birim": "AD", "birim_fiyat": 21.6667, "kdv": 20, "tutar": 121073.33 },
+        { "urun_kodu": "", "urun_adi": "Bims 15'lik 6 gözlü", "miktar": 1588, "birim": "AD", "birim_fiyat": 18.9583, "kdv": 20, "tutar": 30105.83 },
+        { "urun_kodu": "", "urun_adi": "Tuğla 10'luk", "miktar": 26000, "birim": "AD", "birim_fiyat": 11.6667, "kdv": 20, "tutar": 303333.33 },
+        { "urun_kodu": "", "urun_adi": "Ravaber taşyünü levha 70kg/50x600x1200", "miktar": 161.28, "birim": "M2", "birim_fiyat": 204.1667, "kdv": 20, "tutar": 32928.00 },
+        { "urun_kodu": "", "urun_adi": "Tuğla 13.5'luk", "miktar": 1, "birim": "AD", "birim_fiyat": 12.0833, "kdv": 20, "tutar": 12.08 }
+      ],
+      "ara_toplam": 831202.58,
+      "toplam_kdv": 166240.52,
+      "net_toplam": 997443.10
+    },
+    {
+      "id": "TKL-003",
+      "proje": "Belirtilmemiş",
+      "tarih": "2026-04-27",
+      "gecerlilik": "Belirtilmemiş",
+      "firma": "Kodal",
+      "belge_no": "Belirtilmemiş",
+      "yetkili": "Halil Sarı",
+      "iletisim": "+90 532 577 71 57 / https://kodal.com.tr",
+      "kdv_orani": 20,
+      "tevkifat": false,
+      "odeme": "Belirtilmemiş",
+      "notlar": "TIR bazında ürünlere nakliye dahil, indirme hariç. TIR/depodan sevk olan ürünlere ayrıca nakliye yazılır.",
+      "kalemler": [
+        { "urun_kodu": "", "urun_adi": "Bims 20'lik SW çok sıra boşluklu", "miktar": 12480, "birim": "AD", "birim_fiyat": 29.95, "kdv": 20, "tutar": 373776.00 },
+        { "urun_kodu": "", "urun_adi": "Bims 20'lik normal", "miktar": 5640, "birim": "AD", "birim_fiyat": 24.50, "kdv": 20, "tutar": 138180.00 },
+        { "urun_kodu": "", "urun_adi": "Bims 15'lik iki sıra boşluklu", "miktar": 1590, "birim": "AD", "birim_fiyat": 20.65, "kdv": 20, "tutar": 32833.50 },
+        { "urun_kodu": "", "urun_adi": "Tuğla 10'luk paletli", "miktar": 26160, "birim": "AD", "birim_fiyat": 11.35, "kdv": 20, "tutar": 296916.00 },
+        { "urun_kodu": "", "urun_adi": "Terrawool taşyünü 5cm 50 yoğunluk 5.76m²", "miktar": 120.96, "birim": "M2", "birim_fiyat": 165.00, "kdv": 20, "tutar": 19958.40 }
+      ],
+      "ara_toplam": 861663.90,
+      "toplam_kdv": 172332.78,
+      "net_toplam": 1033996.68
+    },
+    {
+      "id": "TKL-004",
+      "proje": "Belirtilmemiş",
+      "tarih": "2026-04-27",
+      "gecerlilik": "Belirtilmemiş",
+      "firma": "Akıncıoğulları",
+      "belge_no": "Belirtilmemiş",
+      "yetkili": "Belirtilmemiş",
+      "iletisim": "0 242 515 12 61 / muhasebe1@akinciogullari.co",
+      "kdv_orani": 20,
+      "tevkifat": false,
+      "odeme": "Belirtilmemiş",
+      "kalemler": [
+        { "urun_kodu": "015.020", "urun_adi": "Bims 20'lik SW", "miktar": 12500, "birim": "AD", "birim_fiyat": 29.25, "kdv": 20, "tutar": 365625.00 },
+        { "urun_kodu": "015.003", "urun_adi": "Bims 20'lik normal (GCBR 19'luk)", "miktar": 5587, "birim": "AD", "birim_fiyat": 25.00, "kdv": 20, "tutar": 139675.00 },
+        { "urun_kodu": "015.002", "urun_adi": "Bims 15'lik", "miktar": 1587.50, "birim": "AD", "birim_fiyat": 21.00, "kdv": 20, "tutar": 33337.50 },
+        { "urun_kodu": "008.022", "urun_adi": "Tuğla 10'luk", "miktar": 26000, "birim": "AD", "birim_fiyat": 9.90, "kdv": 20, "tutar": 257400.00 },
+        { "urun_kodu": "013.437", "urun_adi": "Terrawool taşyünü 5x60x120cm 50yoğ.", "miktar": 157, "birim": "M2", "birim_fiyat": 175.00, "kdv": 20, "tutar": 27475.00 },
+        { "urun_kodu": "010.127", "urun_adi": "Bims Lento 10x120 donatılı", "miktar": 90, "birim": "AD", "birim_fiyat": 160.00, "kdv": 20, "tutar": 14400.00 },
+        { "urun_kodu": "010.132", "urun_adi": "Bims Lento 19x220 donatılı", "miktar": 70, "birim": "AD", "birim_fiyat": 540.00, "kdv": 20, "tutar": 37800.00 }
+      ],
+      "ara_toplam": 875712.50,
+      "toplam_kdv": 175142.50,
+      "net_toplam": 1050855.00
+    },
+    {
+      "id": "TKL-005",
+      "proje": "Belirtilmemiş",
+      "tarih": "2026-04-27",
+      "gecerlilik": "2026-04-27",
+      "firma": "BMN",
+      "belge_no": "Belirtilmemiş",
+      "yetkili": "Belirtilmemiş",
+      "iletisim": "Alanya Merkez",
+      "kdv_orani": 20,
+      "tevkifat": false,
+      "odeme": "Belirtilmemiş",
+      "notlar": "Fiyatlar KDV hariç, indirme hariç, yerine teslimdir. Fiyatlar aylık bazda güncellenmektedir.",
+      "kalemler": [
+        { "urun_kodu": "00000210", "urun_adi": "Bims 20'lik CW Royal (Nevşehir)", "miktar": 1, "birim": "AD", "birim_fiyat": 28.00, "kdv": 20, "tutar": 28.00 },
+        { "urun_kodu": "00000126", "urun_adi": "Bims 20'lik normal Royal Nevşehir", "miktar": 1, "birim": "AD", "birim_fiyat": 23.00, "kdv": 20, "tutar": 23.00 },
+        { "urun_kodu": "00000152", "urun_adi": "Bims 15'lik blok Royal Nevşehir", "miktar": 1, "birim": "AD", "birim_fiyat": 19.75, "kdv": 20, "tutar": 19.75 },
+        { "urun_kodu": "00000067", "urun_adi": "Tuğla 10'luk Kral", "miktar": 1, "birim": "AD", "birim_fiyat": 10.00, "kdv": 20, "tutar": 10.00 },
+        { "urun_kodu": "00000201", "urun_adi": "Taşyünü ara bölme levhası 50kg/m³ 50x600x1200mm", "miktar": 1, "birim": "M2", "birim_fiyat": 160.00, "kdv": 20, "tutar": 160.00 }
+      ],
+      "ara_toplam": 240.75,
+      "toplam_kdv": 48.15,
+      "net_toplam": 288.90,
+      "birim_fiyat_listesi": true
+    }
+  ]
+}
